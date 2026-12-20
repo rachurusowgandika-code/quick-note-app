@@ -26,3 +26,5 @@ quick-note-app/
 1. Install dependencies:
 ```bash
 pip install flask
+## Screenshot
+![Screenshot](WhatsApp%20Image%202026-12-20%20at%208.05.00%20PM.jpeg)
