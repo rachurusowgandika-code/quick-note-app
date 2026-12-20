@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quick Note App</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+    textarea { width: 100%; height: 80px; padding: 10px; }
+    button { background: black; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-top: 10px; }
+    .note { background: #f2f2f2; padding: 12px; margin-top: 10px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Quick Note App</h1>
+  <textarea id="noteInput" placeholder="Write your note here..."></textarea><br>
+  <button onclick="saveNote()">Save</button>
+  <p id="msg" style="color:red"></p>
+  <h3>Your Notes</h3>
+  <div id="notesList"></div>
+
+<script>
+  async function loadNotes() {
+    const res = await fetch("/notes");
+    const notes = await res.json();
+    document.getElementById("notesList").innerHTML = notes.map(n =>
+      `<div class="note">${n.text}<br><small>${n.created_at}</small></div>`
+    ).join("");
+  }
+  async function saveNote() {
+    const value = document.getElementById("noteInput").value;
+    const res = await fetch("/notes", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({text: value})
+    });
+    if (!res.ok) {
+      document.getElementById("msg").innerText = "Note cannot be empty!";
+      return;
+    }
+    document.getElementById("noteInput").value = "";
+    document.getElementById("msg").innerText = "";
+    loadNotes();
+  }
+  loadNotes();
+</script>
+</body>
+</html>
