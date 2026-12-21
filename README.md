@@ -21,5 +21,3 @@ quick-note-app/
   templates/
     index.html
   notes.db (auto-created)
-## Screenshot
-![Screenshot](WhatsApp%20Image%202026-12-20%20at%208.05.00%20PM.jpeg)
