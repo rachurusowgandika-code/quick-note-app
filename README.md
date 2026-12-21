@@ -1,5 +1,5 @@
 # Quick Note App
-
+![App Screenshot](screenshot.png)
 A simple one-page note-taking web app built with Flask + SQLite.
 
 ## Features
